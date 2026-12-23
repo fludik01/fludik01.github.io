@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — Volt Atlas</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header id="site-header" class="header"></header>
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Каталог</h1>
+          <div class="actions" id="filters">
+            <button class="pill" data-region="all">Все</button>
+            <button class="pill" data-region="Европа">Европа</button>
+            <button class="pill" data-region="США">США</button>
+            <button class="pill" data-region="Япония">Япония</button>
+            <button class="pill" data-region="Скандинавия">Скандинавия</button>
+          </div>
+        </div>
+        <div id="catalog-grid" class="grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Volt Atlas — справочный проект для сравнения состава и кофеина. Не является медицинской рекомендацией.</div>
+  </footer>
+  <script src="assets/app.js"></script>
+  <script>renderHeader("catalog.html");</script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    let onlyFav = params.get("fav") === "1";
+    let region = "all";
+
+    function draw() {
+      const favs = new Set(store.getList("va_favs"));
+      const items = DRINKS.filter(d => (region === "all" || d.region === region) && (!onlyFav || favs.has(d.id)));
+      document.getElementById("catalog-grid").innerHTML = items.map(d => `
+        <article class="card">
+          <h3>${d.name}</h3>
+          <div class="meta"><span>${d.region}</span><span>${d.caffeine} мг кофеина</span><span>${d.sugar} г сахара</span></div>
+          <p style="margin:0;color:var(--muted)">${d.notes}</p>
+          <div class="card-actions">
+            <button class="pill" onclick="toggleFav('${d.id}');draw()">${favs.has(d.id) ? "В избранном" : "В избранное"}</button>
+            <button class="pill accent" onclick="toggleCompare('${d.id}')">В сравнение</button>
+          </div>
+        </article>`).join("") || `<p class="meta">Пока пусто — добавьте позиции в избранное на вкладке «Все».</p>`;
+    }
+
+    document.querySelectorAll("#filters button").forEach(btn => {
+      btn.addEventListener("click", () => { region = btn.dataset.region; onlyFav = false; draw(); });
+    });
+    draw();
+  </script>
+</body>
+</html>

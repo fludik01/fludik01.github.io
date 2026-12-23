@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта и графики — Volt Atlas</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header id="site-header" class="header"></header>
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Карта и профили регионов</h1>
+          <span class="meta">Демо-сводка средних значений по регионам</span>
+        </div>
+        <div class="grid" id="region-cards"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Volt Atlas — справочный проект для сравнения состава и кофеина. Не является медицинской рекомендацией.</div>
+  </footer>
+  <script src="assets/app.js"></script>
+  <script>renderHeader("map.html");</script>
+  <script>
+    document.getElementById("region-cards").innerHTML = REGION_STATS.map(r => `
+      <article class="card">
+        <h3>${r.region}</h3>
+        <div class="meta">
+          <span>Кофеин: ~${r.avgCaffeine} мг</span>
+          <span>Сахар: ~${r.avgSugar} г</span>
+          <span>Доля в выборке: ${r.share}%</span>
+        </div>
+        <div style="height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden">
+          <div style="height:100%;width:${r.share * 2}%;background:var(--accent)"></div>
+        </div>
+      </article>`).join("");
+  </script>
+</body>
+</html>

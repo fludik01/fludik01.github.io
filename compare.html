@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сравнение — Volt Atlas</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header id="site-header" class="header"></header>
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Сравнение банок</h1>
+          <button class="pill" id="reset-cmp">Сбросить выбор</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Параметр</th>
+                <th id="col-headers" colspan="4">Выбранные позиции</th>
+              </tr>
+            </thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Volt Atlas — справочный проект для сравнения состава и кофеина. Не является медицинской рекомендацией.</div>
+  </footer>
+  <script src="assets/app.js"></script>
+  <script>renderHeader("compare.html");</script>
+  <script>
+    const DEFAULT_IDS = ["classic-can", "zero-citrus", "matcha-tea"];
+    function renderCompare() {
+      const ids = store.getList("va_cmp", DEFAULT_IDS);
+      const items = DRINKS.filter(d => ids.includes(d.id));
+      const tbody = document.getElementById("compare-body");
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="5">Ничего не выбрано. Перейдите в <a href="catalog.html" style="color:var(--accent)">каталог</a>.</td></tr>`;
+        return;
+      }
+      const rows = [
+        ["Название", ...items.map(i => `<strong>${i.name}</strong>`)],
+        ["Регион", ...items.map(i => i.region)],
+        ["Кофеин", ...items.map(i => `${i.caffeine} мг`)],
+        ["Сахар", ...items.map(i => `${i.sugar} г`)],
+        ["Заметка", ...items.map(i => i.notes)]
+      ];
+      tbody.innerHTML = rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+    }
+    document.getElementById("reset-cmp").addEventListener("click", () => {
+      store.setList("va_cmp", DEFAULT_IDS);
+      syncCounters();
+      renderCompare();
+    });
+    renderCompare();
+  </script>
+</body>
+</html>

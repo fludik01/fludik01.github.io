@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор кофеина — Volt Atlas</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header id="site-header" class="header"></header>
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <h1>Калькулятор кофеина</h1>
+        <div class="card" style="max-width:540px">
+          <label>Сколько банок в день: <strong id="cans-val">2</strong></label>
+          <input id="cans" type="range" min="0" max="6" value="2" />
+          <label>Кофеин в одной банке (мг): <strong id="mg-val">120</strong></label>
+          <input id="mg" type="range" min="50" max="300" step="10" value="120" />
+          <p id="verdict" style="margin:8px 0 0"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Volt Atlas — справочный проект для сравнения состава и кофеина. Не является медицинской рекомендацией.</div>
+  </footer>
+  <script src="assets/app.js"></script>
+  <script>renderHeader("lab.html");</script>
+  <script>
+    const cans = document.getElementById("cans"), mg = document.getElementById("mg");
+    function calc() {
+      const total = Number(cans.value) * Number(mg.value);
+      document.getElementById("cans-val").textContent = cans.value;
+      document.getElementById("mg-val").textContent = mg.value;
+      const note = total > 400
+        ? "Выше типичного дневного ориентира для взрослых (400 мг)."
+        : "В пределах обычного ориентира, если не добавлять много кофе и крепкого чая.";
+      document.getElementById("verdict").textContent = `Итого: ${total} мг. ${note}`;
+    }
+    cans.oninput = mg.oninput = calc;
+    calc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>История — Volt Atlas</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header id="site-header" class="header"></header>
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <h1>История формата</h1>
+        <div class="timeline" id="timeline-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">Volt Atlas — справочный проект для сравнения состава и кофеина. Не является медицинской рекомендацией.</div>
+  </footer>
+  <script src="assets/app.js"></script>
+  <script>renderHeader("timeline.html");</script>
+  <script>
+    document.getElementById("timeline-list").innerHTML = TIMELINE_EVENTS.map(e => `
+      <article class="timeline-item">
+        <div class="timeline-year">${e.year}</div>
+        <h3 style="margin:4px 0 6px">${e.title}</h3>
+        <p style="margin:0;color:var(--muted)">${e.text}</p>
+      </article>`).join("");
+  </script>
+</body>
+</html>
